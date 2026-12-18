@@ -4,10 +4,10 @@ import { useLocalStorage } from "../hooks/useLocalStorage";
 import { ASSIGNMENTS as initialAssignments, USERS } from "../data/mockData";
 import AssignmentList from "../components/admin/AssignmentList";
 import AssignmentForm from "../components/admin/AssignmentForm";
-import Navbar from "../components/common/Navbar"; // ⭐ Navbar import kiya
+import Navbar from "../components/common/Navbar"; 
 
 export default function AdminPage() {
-  const { currentUser } = useAuth(); // ⭐ logout hata diya, Navbar handle karega
+  const { currentUser } = useAuth(); // 
   const [assignments, setAssignments] = useLocalStorage("assignments", initialAssignments);
   const [showForm, setShowForm] = useState(false);
   const [editingAssignment, setEditingAssignment] = useState(null);

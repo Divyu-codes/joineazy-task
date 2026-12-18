@@ -1,17 +1,9 @@
-import React from 'react';
-
 export default function StudentStatus({ assignment, students }) {
-  // Sirf un students ko filter karo jinhe ye assignment assign hua hai
   const assignedStudents = students.filter((s) => assignment.assignedTo.includes(s.id));
 
   return (
     <div className="border-t border-gray-200 px-5 py-4 bg-gray-50 rounded-b-xl">
-      <h4 className="text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-        </svg>
-        Student Submissions
-      </h4>
+      <h4 className="text-sm font-semibold text-gray-700 mb-3">Student Submissions</h4>
       
       {assignedStudents.length === 0 ? (
         <p className="text-sm text-gray-500 italic">No students assigned to this assignment.</p>
@@ -24,7 +16,7 @@ export default function StudentStatus({ assignment, students }) {
             return (
               <div 
                 key={s.id} 
-                className={`flex justify-between items-center p-3 rounded-lg border transition-all ${
+                className={`flex justify-between items-center p-3 rounded-lg border ${
                   isSubmitted ? 'bg-green-50 border-green-200' : 'bg-white border-gray-200'
                 }`}
               >
@@ -38,9 +30,7 @@ export default function StudentStatus({ assignment, students }) {
                 </div>
                 
                 <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${
-                  isSubmitted 
-                    ? 'bg-green-100 text-green-700' 
-                    : 'bg-red-100 text-red-700'
+                  isSubmitted ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
                 }`}>
                   {isSubmitted ? '✓ Submitted' : '✗ Pending'}
                 </span>

@@ -1,48 +1,68 @@
 import { useState } from "react";
+import ConfirmDialog from "../common/ConfirmDialog";
 
-export default function ConfirmDialog({ isOpen, onClose, onConfirm }) {
-  const [step, setStep] = useState(1);
+export default function AssignmentCard({ assignment, onSubmit }) {
+  const [showDialog, setShowDialog] = useState(false);
 
-  if (!isOpen) return null;
-
-  const handleNext = () => {
-    if (step === 1) {
-      setStep(2);
-    } else {
-      onConfirm();
-      setStep(1);
-      onClose();
-    }
-  };
-
-  const handleClose = () => {
-    setStep(1);
-    onClose();
-  };
+  const isSubmitted = assignment.mySubmission?.status === "submitted";
+  const isOverdue = new Date(assignment.dueDate) < new Date() && !isSubmitted;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-xl shadow-xl max-w-sm w-full p-6">
-        {step === 1 ? (
-          <>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Confirm Submission</h3>
-            <p className="text-gray-600 mb-6">Are you sure you have completed the assignment?</p>
-            <div className="flex justify-end gap-3">
-              <button onClick={handleClose} className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">Cancel</button>
-              <button onClick={handleNext} className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Yes, I have submitted</button>
-            </div>
-          </>
+    <>
+      <div
+        className={`bg-white p-5 rounded-xl shadow-sm border transition-all ${
+          isOverdue ? "border-red-300" : "border-gray-200"
+        }`}
+      >
+        <div className="flex justify-between items-start mb-2 gap-3">
+          <h3 className="text-lg font-semibold text-gray-900">{assignment.title}</h3>
+          <span
+            className={`shrink-0 px-3 py-1 rounded-full text-xs font-medium ${
+              isSubmitted
+                ? "bg-green-100 text-green-700"
+                : isOverdue
+                ? "bg-red-100 text-red-700"
+                : "bg-yellow-100 text-yellow-700"
+            }`}
+          >
+            {isSubmitted ? "✓ Submitted" : isOverdue ? "⚠ Overdue" : "Pending"}
+          </span>
+        </div>
+
+        <p className="text-gray-600 text-sm mb-3">{assignment.description}</p>
+
+        <div className="flex flex-wrap gap-4 text-sm text-gray-500 mb-4">
+          <div>📅 Due: {new Date(assignment.dueDate).toLocaleDateString()}</div>
+          <a
+            href={assignment.driveLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-600 hover:underline"
+          >
+            🔗 Open Drive Link
+          </a>
+        </div>
+
+        {isSubmitted ? (
+          <p className="text-xs text-green-600">
+            Submitted on {new Date(assignment.mySubmission.submittedAt).toLocaleString()}
+          </p>
         ) : (
-          <>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">Final Confirmation</h3>
-            <p className="text-gray-600 mb-6">This will mark the assignment as submitted. Proceed?</p>
-            <div className="flex justify-end gap-3">
-              <button onClick={handleClose} className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">Go Back</button>
-              <button onClick={handleNext} className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">Confirm Submit</button>
-            </div>
-          </>
+          <button
+            onClick={() => setShowDialog(true)}
+            className="w-full py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+          >
+            Yes, I have submitted
+          </button>
         )}
       </div>
-    </div>
+
+      <ConfirmDialog
+        isOpen={showDialog}
+        onClose={() => setShowDialog(false)}
+        onConfirm={() => onSubmit(assignment.id)}
+        assignmentTitle={assignment.title}
+      />
+    </>
   );
 }
