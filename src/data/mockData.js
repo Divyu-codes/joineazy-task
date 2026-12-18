@@ -8,6 +8,7 @@ export const USERS = [
   { id: 5, name: "Rohan Mehta", role: "student", email: "rohan@college.edu" },
   { id: 6, name: "Priya Nair", role: "student", email: "priya@college.edu" },
   { id: 7, name: "Kabir Joshi", role: "student", email: "kabir@college.edu" },
+  { id: 8, name: "Divya Sharma", role: "student", email: "divya@college.edu" },
 ];
 
 export const ASSIGNMENTS = [
