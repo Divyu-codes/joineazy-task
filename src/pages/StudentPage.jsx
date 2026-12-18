@@ -3,9 +3,10 @@ import { useAuth } from "../context/AuthContext";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { ASSIGNMENTS as initialAssignments } from "../data/mockData";
 import AssignmentCard from "../components/student/AssignmentCard";
+import Navbar from "../components/common/Navbar";
 
 export default function StudentPage() {
-  const { currentUser, logout } = useAuth();
+  const { currentUser } = useAuth(); // logout ab Navbar me handle ho raha hai
   const [assignments, setAssignments] = useLocalStorage("assignments", initialAssignments);
   const [myAssignments, setMyAssignments] = useState([]);
 
@@ -43,14 +44,8 @@ export default function StudentPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Navbar */}
-      <nav className="bg-white shadow-sm border-b px-6 py-4 flex justify-between items-center">
-        <h1 className="text-xl font-bold text-indigo-600">Student Dashboard</h1>
-        <div className="flex items-center gap-4">
-          <span className="text-gray-700">Hi, {currentUser?.name}</span>
-          <button onClick={logout} className="text-sm text-red-600 hover:underline">Logout</button>
-        </div>
-      </nav>
+      {/* Navbar Component Replace */}
+      <Navbar title="Student Dashboard" />
 
       <div className="max-w-4xl mx-auto p-6">
         {/* Progress Indicator */}
@@ -70,7 +65,9 @@ export default function StudentPage() {
         {/* Assignments List */}
         <h2 className="text-xl font-semibold text-gray-800 mb-4">My Assignments</h2>
         {myAssignments.length === 0 ? (
-          <div className="text-center py-12 text-gray-500 bg-white rounded-xl">No assignments assigned to you.</div>
+          <div className="text-center py-12 text-gray-500 bg-white rounded-xl border border-gray-100">
+            No assignments assigned to you.
+          </div>
         ) : (
           <div className="grid gap-4">
             {myAssignments.map((assignment) => (
